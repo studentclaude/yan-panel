@@ -158,7 +158,7 @@ function nextDue(t) {
   return ymd(d);
 }
 function addTask(fields) {
-  const t = { id: uid(), title: '', done: false, prio: 0, due: null, time: '', tag: '', repeat: '', createdAt: Date.now(), doneAt: null, deleted: false, deletedAt: null, notified: false, ...fields };
+  const t = { id: uid(), title: '', done: false, prio: 0, due: null, time: '', tag: '', repeat: '', desc: '', createdAt: Date.now(), doneAt: null, deleted: false, deletedAt: null, notified: false, ...fields };
   data.tasks.push(t);
   persist();
   return t;
@@ -167,7 +167,7 @@ function toggleDone(t) {
   t.done = !t.done;
   t.doneAt = t.done ? Date.now() : null;
   if (t.done && t.repeat) {
-    addTask({ title: t.title, prio: t.prio, due: nextDue(t), time: t.time, tag: t.tag, repeat: t.repeat });
+    addTask({ title: t.title, prio: t.prio, due: nextDue(t), time: t.time, tag: t.tag, repeat: t.repeat, desc: t.desc });
     toast('Tekrarlayan görev bir sonraki tarihe eklendi');
   }
   persist(); render();
@@ -348,13 +348,14 @@ function taskNode(t) {
 
   return h('li', { class: `task p${t.prio}${t.done ? ' done' : ''}`, onDblclick: (e) => { if (!e.target.closest('button') && !t.deleted) { ui.editing = t.id; render(); } } },
     h('button', { class: 'check', title: t.done ? 'Geri al' : 'Tamamla', disabled: t.deleted || null, onClick: () => toggleDone(t) }, icon('check', 3)),
-    h('div', { class: 'task-body' }, h('div', { class: 'task-title', text: t.title }), meta.length ? h('div', { class: 'meta' }, meta) : null),
+    h('div', { class: 'task-body' }, h('div', { class: 'task-title', text: t.title }), t.desc ? h('div', { class: 'desc', text: t.desc, title: t.desc }) : null, meta.length ? h('div', { class: 'meta' }, meta) : null),
     h('div', { class: 'task-actions' }, actions),
   );
 }
 
 function editorNode(t) {
   const title = h('input', { type: 'text', value: t.title, maxlength: 300 });
+  const desc = h('textarea', { rows: 2, maxlength: 2000, placeholder: 'Not / ayrıntı ekle…' }); desc.value = t.desc || '';
   const date = h('input', { type: 'date', value: t.due || '' });
   const time = h('input', { type: 'time', value: t.time || '' });
   const tag = h('input', { type: 'text', value: t.tag || '', placeholder: 'etiket', maxlength: 24 });
@@ -364,12 +365,12 @@ function editorNode(t) {
     const nt = title.value.trim();
     if (!nt) { title.focus(); return; }
     const timeChanged = t.due !== (date.value || null) || t.time !== time.value;
-    Object.assign(t, { title: nt, due: date.value || null, time: time.value, tag: tag.value.trim().replace(/^#/, '').replace(/\s+/g, '-'), prio: +prio.value, repeat: rep.value });
+    Object.assign(t, { title: nt, due: date.value || null, time: time.value, tag: tag.value.trim().replace(/^#/, '').replace(/\s+/g, '-'), prio: +prio.value, repeat: rep.value, desc: desc.value.trim() });
     if (timeChanged) t.notified = false;
     ui.editing = null; persist(); render();
   };
   const form = h('form', { class: 'editor', onSubmit: (e) => { e.preventDefault(); save(); } },
-    title,
+    title, desc,
     h('div', { class: 'row' }, date, time),
     h('div', { class: 'row3' }, prio, rep, tag),
     h('div', { class: 'btns' },

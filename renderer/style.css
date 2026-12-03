@@ -198,6 +198,9 @@ svg { display: block; }
   width: 100%; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 6px 9px; outline: 0; user-select: text;
 }
 .editor input:focus, .editor select:focus { border-color: var(--accent); }
+.editor textarea { width: 100%; resize: vertical; min-height: 54px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 6px 9px; outline: 0; user-select: text; line-height: 1.45; }
+.editor textarea:focus { border-color: var(--accent); }
+.desc { color: var(--muted); font-size: 12px; margin-top: 2px; white-space: pre-line; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; user-select: text; }
 .editor .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .editor .row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
 .editor .btns { display: flex; justify-content: flex-end; gap: 6px; }
