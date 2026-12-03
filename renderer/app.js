@@ -6,6 +6,11 @@ const MONTHS_SHORT = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 
 const DAYS = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
 const DOW = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'];
 const HOLIDAYS = { '01-01': 'Yılbaşı', '04-23': 'Ulusal Egemenlik ve Çocuk Bayramı', '05-01': 'Emek ve Dayanışma Günü', '05-19': 'Atatürk’ü Anma, Gençlik ve Spor Bayramı', '07-15': 'Demokrasi ve Milli Birlik Günü', '08-30': 'Zafer Bayramı', '10-29': 'Cumhuriyet Bayramı' };
+// Dini bayramlar yıla göre değişir; Diyanet takvimine göre yıllık güncellenmelidir.
+const RELIGIOUS = {
+  '2027-03-09': 'Ramazan Bayramı 1. gün', '2027-03-10': 'Ramazan Bayramı 2. gün', '2027-03-11': 'Ramazan Bayramı 3. gün',
+  '2027-05-16': 'Kurban Bayramı 1. gün', '2027-05-17': 'Kurban Bayramı 2. gün', '2027-05-18': 'Kurban Bayramı 3. gün', '2027-05-19': 'Kurban Bayramı 4. gün',
+};
 const ACCENTS = ['#7c6cf0', '#3b82f6', '#14b8a6', '#22c55e', '#f59e0b', '#ef4444', '#ec4899'];
 const PRIO = ['Normal', 'Orta', 'Yüksek'];
 const REPEAT = { '': 'Tekrarlama', daily: 'Her gün', weekly: 'Her hafta', monthly: 'Her ay' };
@@ -67,7 +72,7 @@ const todayStr = () => ymd(new Date());
 const addDays = (s, n) => { const d = parseYmd(s); d.setDate(d.getDate() + n); return ymd(d); };
 const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2, 9));
 const lower = (s) => s.toLocaleLowerCase('tr');
-function holidayOf(dateStr) { return HOLIDAYS[dateStr.slice(5)] || null; }
+function holidayOf(dateStr) { return RELIGIOUS[dateStr] || HOLIDAYS[dateStr.slice(5)] || null; }
 function diffDays(a, b) { return Math.round((parseYmd(a) - parseYmd(b)) / 864e5); }
 
 function niceDate(s) {
