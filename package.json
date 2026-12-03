@@ -1,0 +1,50 @@
+{
+  "name": "yan-panel",
+  "productName": "Yan Panel",
+  "version": "1.0.0",
+  "description": "Masaüstünün kenarında duran, hızlıca erişilebilen yapılacaklar listesi ve takvim aracı.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "icons": "node tools/make-icon.js",
+    "dist": "npx --yes electron-builder"
+  },
+  "author": "studentclaude",
+  "license": "MIT",
+  "build": {
+    "appId": "com.studentclaude.yanpanel",
+    "productName": "Yan Panel",
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**",
+      "assets/**",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "assets/icon.png"
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "category": "public.app-category.productivity",
+      "icon": "assets/icon.png"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Office",
+      "icon": "assets/icon.png"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.6.1"
+  }
+}
