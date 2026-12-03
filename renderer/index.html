@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yan Panel</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <header id="header">
+      <div class="head-text">
+        <div id="weekday" class="weekday"></div>
+        <div id="fulldate" class="fulldate"></div>
+      </div>
+      <div class="head-right">
+        <div id="ring" class="ring" title="Bugünün ilerlemesi"></div>
+        <div class="head-btns">
+          <button id="btn-pin" class="icon-btn" title="Her zaman üstte"></button>
+          <button id="btn-settings" class="icon-btn" title="Ayarlar"></button>
+          <button id="btn-hide" class="icon-btn" title="Gizle (Esc)"></button>
+        </div>
+      </div>
+    </header>
+
+    <nav class="tabs" id="tabs">
+      <button data-view="tasks" class="tab active">Görevler</button>
+      <button data-view="notes" class="tab">Not defteri</button>
+      <span class="tab-glider" id="glider"></span>
+    </nav>
+
+    <main id="view-tasks" class="view">
+      <section class="calendar" id="calendar"></section>
+
+      <form id="add-form" class="add" autocomplete="off">
+        <div class="add-row">
+          <input id="add-input" type="text" maxlength="300"
+                 placeholder="Yeni görev…  örn: yarın 15:00 toplantı #iş !!">
+          <button type="submit" class="add-btn" title="Ekle (Enter)"></button>
+        </div>
+        <div class="add-opts" id="add-opts"></div>
+      </form>
+
+      <div class="chips" id="chips"></div>
+      <div id="day-banner"></div>
+      <ul id="list" class="list"></ul>
+      <div id="empty" class="empty" hidden></div>
+    </main>
+
+    <main id="view-notes" class="view" hidden>
+      <textarea id="notes" spellcheck="false"
+                placeholder="Hızlı notlar… Yazdığın her şey otomatik kaydedilir."></textarea>
+      <div class="notes-foot"><span id="notes-count"></span><span id="notes-saved"></span></div>
+    </main>
+
+    <div id="toast" class="toast" hidden></div>
+    <div id="modal-root"></div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
