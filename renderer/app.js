@@ -96,7 +96,7 @@ const api = window.api || {
 };
 
 let data = { version: 1, tasks: [], notes: '', settings: { theme: 'auto', accent: '#7c6cf0', side: 'right', alwaysOnTop: true, autoHide: false, autostart: false } };
-const ui = { view: 'tasks', filter: 'pending', selected: null, month: new Date(), calOpen: true, editing: null, draft: { due: null, time: '', prio: 0 } };
+const ui = { view: 'tasks', filter: 'pending', selected: null, month: new Date(), calOpen: true, editing: null, search: '', draft: { due: null, time: '', prio: 0 } };
 
 let saveTimer = null;
 let saveChain = Promise.resolve();
@@ -299,8 +299,11 @@ function renderChips() {
 function visibleTasks() {
   const t = todayStr();
   let list;
-  if (ui.filter === 'trash') return data.tasks.filter((x) => x.deleted).sort((a, b) => b.deletedAt - a.deletedAt);
-  list = live();
+  const q = lower(ui.search.trim());
+  const match = (x) => !q || lower(x.title).includes(q) || lower(x.tag || '').includes(q.replace(/^#/, ''));
+  if (ui.filter === 'trash') return data.tasks.filter((x) => x.deleted && match(x)).sort((a, b) => b.deletedAt - a.deletedAt);
+  list = live().filter(match);
+  if (q && !ui.selected && ui.filter !== 'done') return sortTasks(list); // arama tüm görevlerde çalışır
   if (ui.selected) return sortTasks(list.filter((x) => x.due === ui.selected));
   if (ui.filter === 'pending') list = list.filter((x) => !x.done);
   else if (ui.filter === 'today') list = list.filter((x) => !x.done && x.due && x.due <= t);
@@ -403,7 +406,7 @@ function renderList() {
       done: ['Henüz biten yok', 'Tamamladığın görevler burada görünür.'],
       trash: ['Çöp kutusu boş', 'Sildiğin görevler sen kalıcı silene kadar burada saklanır.'],
     };
-    const [a, b] = ui.selected && ui.filter !== 'trash' ? ['Bu gün boş', 'Bu tarihe görev eklemek için yukarı yaz.'] : msgs[ui.filter];
+    const [a, b] = ui.search.trim() ? ['Sonuç yok', `“${ui.search.trim()}” ile eşleşen görev bulunamadı.`] : ui.selected && ui.filter !== 'trash' ? ['Bu gün boş', 'Bu tarihe görev eklemek için yukarı yaz.'] : msgs[ui.filter];
     empty.replaceChildren(icon('sparkle', 1.5), h('b', { text: a }), h('span', { text: b }));
   }
 }
@@ -488,6 +491,8 @@ function bind() {
   $('btn-hide').append(icon('x'));
   document.querySelector('.add-btn').append(icon('plus', 2.5));
 
+  $('search').addEventListener('input', (e) => { ui.search = e.target.value; renderList(); });
+  $('search').addEventListener('keydown', (e) => { if (e.key === 'Escape' && e.target.value) { e.stopPropagation(); e.target.value = ''; ui.search = ''; renderList(); } });
   $('btn-pin').onclick = () => { setSetting('alwaysOnTop', !data.settings.alwaysOnTop); toast(data.settings.alwaysOnTop ? 'Panel her zaman üstte' : 'Panel normal pencere gibi davranacak'); };
   $('btn-settings').onclick = openSettings;
   $('btn-hide').onclick = () => api.hide();
@@ -523,6 +528,7 @@ function bind() {
       if (ui.editing) { ui.editing = null; render(); return; }
       api.hide();
     }
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'f') { e.preventDefault(); setView('tasks'); $('search').focus(); $('search').select(); }
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'n') { e.preventDefault(); setView('tasks'); $('add-input').focus(); }
   });
   api.onShown(() => {

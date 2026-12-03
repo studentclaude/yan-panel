@@ -151,6 +151,9 @@ svg { display: block; }
 .chip:hover { color: var(--text); }
 .chip.active { background: var(--accent); color: #fff; border-color: transparent; }
 .chip b { font-weight: 700; opacity: .7; margin-left: 3px; }
+.search { width: 100%; margin-bottom: 8px; padding: 6px 11px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface); outline: 0; user-select: text; transition: border-color .15s, box-shadow .15s; }
+.search:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.search::placeholder { color: var(--muted); }
 #day-banner:not(:empty) { display: flex; align-items: center; justify-content: space-between; padding: 6px 10px; margin-bottom: 8px; border-radius: 9px; background: var(--accent-soft); color: var(--accent-strong); font-weight: 600; font-size: 12.5px; }
 #day-banner button { padding: 2px 8px; border-radius: 6px; }
 #day-banner button:hover { background: var(--accent-soft); }
