@@ -6,11 +6,13 @@ const {
 const path = require('path');
 const fs = require('fs');
 
-const PANEL_WIDTH = 392;
+const WIDTHS = { narrow: 340, normal: 392, wide: 470 };
+const panelWidth = () => WIDTHS[settings.panelWidth] || WIDTHS.normal;
 const SHORTCUT = 'CommandOrControl+Alt+Space';
 const DEFAULT_SETTINGS = {
   theme: 'auto', accent: '#7c6cf0', side: 'right',
   alwaysOnTop: true, autoHide: false, autostart: false,
+  leadMin: 0, panelWidth: 'normal',
 };
 
 let win = null;
@@ -90,8 +92,8 @@ function workAreaBounds() {
     ? screen.getDisplayMatching(win.getBounds())
     : screen.getPrimaryDisplay();
   const wa = display.workArea;
-  const x = settings.side === 'left' ? wa.x : wa.x + wa.width - PANEL_WIDTH;
-  return { x, y: wa.y, width: PANEL_WIDTH, height: wa.height };
+  const x = settings.side === 'left' ? wa.x : wa.x + wa.width - panelWidth();
+  return { x, y: wa.y, width: panelWidth(), height: wa.height };
 }
 
 function placeWindow() {
@@ -161,7 +163,7 @@ function applySettings(next) {
   if (prev.alwaysOnTop !== settings.alwaysOnTop) {
     win.setAlwaysOnTop(settings.alwaysOnTop, 'floating');
   }
-  if (prev.side !== settings.side) placeWindow();
+  if (prev.side !== settings.side || prev.panelWidth !== settings.panelWidth) placeWindow();
   if (prev.autostart !== settings.autostart) {
     try { app.setLoginItemSettings({ openAtLogin: !!settings.autostart }); } catch (_) {}
   }

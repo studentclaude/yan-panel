@@ -101,7 +101,7 @@ const api = window.api || {
   importData: async () => null, openDataFolder() {},
 };
 
-let data = { version: 1, tasks: [], notes: '', settings: { theme: 'auto', accent: '#7c6cf0', side: 'right', alwaysOnTop: true, autoHide: false, autostart: false, leadMin: 0 } };
+let data = { version: 1, tasks: [], notes: '', settings: { theme: 'auto', accent: '#7c6cf0', side: 'right', alwaysOnTop: true, autoHide: false, autostart: false, leadMin: 0, panelWidth: 'normal' } };
 const ui = { view: 'tasks', filter: 'pending', selected: null, month: new Date(), calOpen: true, editing: null, search: '', draft: { due: null, time: '', prio: 0 } };
 
 let saveTimer = null;
@@ -467,6 +467,7 @@ function openSettings() {
         h('div', { class: 'set-row' }, 'Tema', seg('theme', [['auto', 'Otomatik'], ['light', 'Açık'], ['dark', 'Koyu']])),
         h('div', { class: 'set-row' }, 'Vurgu rengi', h('div', { class: 'swatches' }, ACCENTS.map((c) => h('button', { class: 'swatch' + (s.accent === c ? ' active' : ''), style: `background:${c}`, 'aria-label': c, onClick: () => { setSetting('accent', c); build(); } })))),
         h('div', { class: 'set-row' }, 'Panel konumu', seg('side', [['left', 'Sol'], ['right', 'Sağ']])),
+        h('div', { class: 'set-row' }, 'Panel genişliği', seg('panelWidth', [['narrow', 'Dar'], ['normal', 'Normal'], ['wide', 'Geniş']])),
         h('div', { class: 'set-row' }, h('div', {}, 'Hatırlatma zamanı', h('small', { text: 'Saatli görevler için bildirim' })), seg('leadMin', [[0, 'Zamanında'], [5, '5 dk'], [10, '10 dk'], [30, '30 dk']])),
       ),
       h('div', { class: 'set-group' },
