@@ -7,6 +7,7 @@
   "scripts": {
     "start": "electron .",
     "icons": "node tools/make-icon.js",
+    "test": "node --test test/quick.test.js",
     "dist": "npx --yes electron-builder"
   },
   "author": "studentclaude",
