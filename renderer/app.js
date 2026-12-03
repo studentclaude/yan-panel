@@ -33,6 +33,7 @@ const ICONS = {
   flag: '<path d="M4 22V4M4 4h13l-2 4 2 4H4"/>',
   repeat: '<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>',
   tag: '<path d="M20 12 12 20a2 2 0 0 1-3 0L3 14V4h10l7 7a2 2 0 0 1 0 1z"/><circle cx="7.5" cy="8.5" r="1"/>',
+  snooze: '<circle cx="12" cy="12" r="9"/><path d="M8 12h8M13 8l4 4-4 4"/>',
   sparkle: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/>',
 };
 function icon(name, w = 2) {
@@ -170,6 +171,14 @@ function toggleDone(t) {
     toast('Tekrarlayan görev bir sonraki tarihe eklendi');
   }
   persist(); render();
+}
+function snooze(t) {
+  const today = todayStr();
+  const prev = { due: t.due, notified: t.notified };
+  t.due = addDays(t.due && t.due >= today ? t.due : today, 1);
+  t.notified = false;
+  persist(); render();
+  toast(`Ertelendi → ${niceDate(t.due)}`, 'Geri al', () => { Object.assign(t, prev); persist(); render(); });
 }
 function softDelete(t) {
   t.deleted = true; t.deletedAt = Date.now();
@@ -332,6 +341,7 @@ function taskNode(t) {
       h('button', { class: 'icon-btn danger', title: 'Kalıcı olarak sil', onClick: () => confirmPermanent([t]) }, icon('x')),
     ]
     : [
+      t.done ? null : h('button', { class: 'icon-btn', title: 'Bir gün ertele', onClick: () => snooze(t) }, icon('snooze')),
       h('button', { class: 'icon-btn', title: 'Düzenle', onClick: () => { ui.editing = t.id; render(); } }, icon('edit')),
       h('button', { class: 'icon-btn danger', title: 'Sil', onClick: () => softDelete(t) }, icon('trash')),
     ];
