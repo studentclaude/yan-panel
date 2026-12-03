@@ -4,9 +4,15 @@ Masaüstünün kenarında duran, tek tuşla açılıp kapanan **yapılacaklar li
 Electron ile yazıldı; Windows, macOS ve Linux'ta çalışır.
 
 <p align="center">
-  <img src="docs/panel-koyu.png" width="300" alt="Koyu tema">
-  &nbsp;&nbsp;
-  <img src="docs/panel-acik.png" width="300" alt="Açık tema">
+  <img src="docs/masaustu.png" alt="Yan Panel masaüstünün sağ kenarında">
+</p>
+
+<p align="center">
+  <img src="docs/panel-koyu.png" width="260" alt="Koyu tema">
+  &nbsp;
+  <img src="docs/panel-acik.png" width="260" alt="Açık tema">
+  &nbsp;
+  <img src="docs/ayarlar.png" width="260" alt="Ayarlar">
 </p>
 
 ## Özellikler
@@ -16,6 +22,10 @@ Electron ile yazıldı; Windows, macOS ve Linux'ta çalışır.
 - **Akıllı hızlı yazım:** `yarın 15:00 rapor #iş !!`, `cuma`, `25.12`, `+3g`, `her hafta`.
 - **Görevler:** öncelik, etiket, saat, tekrarlayan görevler, düzenleme, tamamlama animasyonu, günlük ilerleme halkası.
 - **Hatırlatıcı:** saati gelen görev için masaüstü bildirimi.
+- **Zaman kazandıranlar:** görevi tek tıkla **bir gün ertele**, geciken görevleri **bugüne taşı**, biten görevleri toplu çöpe at; hepsi *Geri al* ile geri döner.
+- **Görev notu:** her göreve çok satırlı açıklama eklenebilir.
+- **Erken hatırlatma:** bildirim zamanında ya da 5 / 10 / 30 dk önce gelir.
+- **Panel genişliği:** dar, normal veya geniş.
 - **Arama:** başlık ve etikette ara (`Ctrl + F`), `#etiket` ile süz.
 - **Not defteri:** yazdıkların anında otomatik kaydedilir.
 - **Silinmez veri:** silinen görev önce çöp kutusuna gider (geri alınabilir). Kayıtlar atomik yazılır, `.bak` kopyası ve **30 günlük otomatik yedek** tutulur. JSON dışa/içe aktarma vardır.
