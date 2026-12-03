@@ -391,6 +391,15 @@ function renderList() {
       h('button', { title: 'Seçimi kaldır', onClick: () => { ui.selected = null; render(); } }, icon('x')),
     );
     banner.querySelector('button svg').style.cssText = 'width:13px;height:13px';
+  } else if (ui.filter === 'done' && list.length && !ui.search.trim()) {
+    banner.replaceChildren(h('div', { class: 'trash-bar', style: 'width:100%' },
+      h('span', { text: `${list.length} biten görev` }),
+      h('button', { class: 'btn', text: 'Bitenleri çöpe taşı', onClick: () => {
+        const now = Date.now();
+        list.forEach((x) => { x.deleted = true; x.deletedAt = now; });
+        persist(); render();
+        toast(`${list.length} görev çöp kutusuna taşındı`, 'Geri al', () => { list.forEach((x) => { x.deleted = false; x.deletedAt = null; }); persist(); render(); });
+      } })));
   } else if (ui.filter === 'trash' && list.length) {
     banner.replaceChildren(h('div', { class: 'trash-bar', style: 'width:100%' },
       h('span', { text: 'Silinen görevler burada saklanır.' }),
