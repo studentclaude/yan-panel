@@ -172,56 +172,8 @@ function softDelete(t) {
   toast('Çöp kutusuna taşındı', 'Geri al', () => { t.deleted = false; t.deletedAt = null; persist(); render(); });
 }
 
-/* ------------------------------ Hızlı yazım ayrıştırıcı ------------------------------ */
-function parseQuick(raw) {
-  let s = ' ' + raw + ' ';
-  const out = { title: '', due: null, time: '', prio: null, tag: '', repeat: '' };
-  const take = (re, fn) => { const m = s.match(re); if (m) { fn(m); s = s.replace(re, ' '); } };
-  take(/\s#([^\s#!]+)/u, (m) => { out.tag = m[1]; });
-  take(/\s!{1,3}(?=\s)/, (m) => { out.prio = Math.min(m[0].trim().length, 2); });
-  take(/\s!(yüksek|acil)(?=\s)/iu, () => { out.prio = 2; });
-  take(/\s!(orta)(?=\s)/iu, () => { out.prio = 1; });
-  take(/\sher\s+gün(?=\s)/iu, () => { out.repeat = 'daily'; });
-  take(/\sher\s+hafta(?=\s)/iu, () => { out.repeat = 'weekly'; });
-  take(/\sher\s+ay(?=\s)/iu, () => { out.repeat = 'monthly'; });
-  take(/\s(?:saat\s+)?(\d{1,2}):(\d{2})(?=\s)/iu, (m) => { const hh = +m[1], mm = +m[2]; if (hh < 24 && mm < 60) out.time = `${pad(hh)}:${pad(mm)}`; });
-  take(/\ssaat\s+(\d{1,2})(?=\s)/iu, (m) => { if (+m[1] < 24) out.time = `${pad(+m[1])}:00`; });
-  const t = todayStr();
-  const low = lower(s);
-  const word = (w) => new RegExp(`\\s${w}(?=\\s)`, 'iu');
-  if (word('bugün').test(low)) { out.due = t; s = s.replace(word('bugün'), ' '); }
-  else if (word('yarın').test(low)) { out.due = addDays(t, 1); s = s.replace(word('yarın'), ' '); }
-  else if (/\s(öbür|obur)\s+gün(?=\s)/iu.test(low)) { out.due = addDays(t, 2); s = s.replace(/\s(öbür|obur)\s+gün(?=\s)/iu, ' '); }
-  else {
-    take(/\s\+(\d{1,3})\s?(?:g|gün)(?=\s)/iu, (m) => { out.due = addDays(t, +m[1]); });
-    if (!out.due) {
-      take(/\s(\d{1,2})\.(\d{1,2})(?:\.(\d{2,4}))?(?=\s)/, (m) => {
-        const dd = +m[1], mo = +m[2];
-        if (dd < 1 || dd > 31 || mo < 1 || mo > 12) return;
-        let y = m[3] ? +m[3] : new Date().getFullYear();
-        if (y < 100) y += 2000;
-        let cand = ymd(new Date(y, mo - 1, dd));
-        if (!m[3] && cand < t) cand = ymd(new Date(y + 1, mo - 1, dd));
-        out.due = cand;
-      });
-    }
-    if (!out.due) {
-      const names = ['pazar', 'pazartesi', 'salı', 'çarşamba', 'perşembe', 'cuma', 'cumartesi'];
-      for (let i = 0; i < 7; i++) {
-        const re = word(names[i]);
-        if (re.test(low)) {
-          const cur = new Date().getDay();
-          let add = (i - cur + 7) % 7; if (add === 0) add = 7;
-          out.due = addDays(t, add);
-          s = s.replace(new RegExp(`\\s${names[i]}(?=\\s)`, 'iu'), ' ');
-          break;
-        }
-      }
-    }
-  }
-  out.title = s.replace(/\s+/g, ' ').trim();
-  return out;
-}
+/* Hızlı yazım ayrıştırıcı: renderer/quick.js */
+const parseQuick = (raw) => Quick.parseQuick(raw, todayStr());
 
 /* ------------------------------ Bildirim ------------------------------ */
 let toastTimer = null;
