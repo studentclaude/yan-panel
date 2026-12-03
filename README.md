@@ -3,6 +3,12 @@
 Masaüstünün kenarında duran, tek tuşla açılıp kapanan **yapılacaklar listesi + takvim** aracı.
 Electron ile yazıldı; Windows, macOS ve Linux'ta çalışır.
 
+<p align="center">
+  <img src="docs/panel-koyu.png" width="300" alt="Koyu tema">
+  &nbsp;&nbsp;
+  <img src="docs/panel-acik.png" width="300" alt="Açık tema">
+</p>
+
 ## Özellikler
 - **Kenar paneli:** ekranın sağ ya da soluna yaslanır, tam yükseklikte durur, her zaman üstte kalabilir.
 - **Hızlı erişim:** `Ctrl + Alt + Boşluk` ile aç/kapat, `Esc` ile gizle, sistem tepsisi simgesi.
@@ -10,6 +16,7 @@ Electron ile yazıldı; Windows, macOS ve Linux'ta çalışır.
 - **Akıllı hızlı yazım:** `yarın 15:00 rapor #iş !!`, `cuma`, `25.12`, `+3g`, `her hafta`.
 - **Görevler:** öncelik, etiket, saat, tekrarlayan görevler, düzenleme, tamamlama animasyonu, günlük ilerleme halkası.
 - **Hatırlatıcı:** saati gelen görev için masaüstü bildirimi.
+- **Arama:** başlık ve etikette ara (`Ctrl + F`), `#etiket` ile süz.
 - **Not defteri:** yazdıkların anında otomatik kaydedilir.
 - **Silinmez veri:** silinen görev önce çöp kutusuna gider (geri alınabilir). Kayıtlar atomik yazılır, `.bak` kopyası ve **30 günlük otomatik yedek** tutulur. JSON dışa/içe aktarma vardır.
 - Açık / koyu / otomatik tema, 7 vurgu rengi, bilgisayarla birlikte başlatma.
@@ -18,6 +25,11 @@ Electron ile yazıldı; Windows, macOS ve Linux'ta çalışır.
 ```bash
 npm install
 npm start
+```
+
+## Test
+```bash
+npm test
 ```
 
 ## Paketleme
@@ -31,3 +43,5 @@ Tüm veri yalnızca senin bilgisayarında, uygulamanın kullanıcı klasöründe
 Ayarlar → *Veri klasörü → Aç* ile ulaşabilirsin.
 
 Lisans: MIT
+
+> Dini bayram tarihleri yıla göre değiştiği için `renderer/app.js` içindeki `RELIGIOUS` listesi her yıl Diyanet takvimine göre güncellenmelidir (şu an 2027).
