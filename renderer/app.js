@@ -412,6 +412,17 @@ function renderList() {
       h('button', { title: 'Seçimi kaldır', onClick: () => { ui.selected = null; render(); } }, icon('x')),
     );
     banner.querySelector('button svg').style.cssText = 'width:13px;height:13px';
+  } else if (ui.filter === 'today' && list.some((x) => x.due < todayStr()) && !ui.search.trim()) {
+    const late = list.filter((x) => x.due < todayStr());
+    banner.replaceChildren(h('div', { class: 'trash-bar', style: 'width:100%' },
+      h('span', { class: 'late-note', text: `${late.length} geciken görev` }),
+      h('button', { class: 'btn', text: 'Bugüne taşı', onClick: () => {
+        const prev = late.map((x) => ({ x, due: x.due, time: x.time, notified: x.notified }));
+        const today = todayStr();
+        late.forEach((x) => { x.due = today; x.time = ''; x.notified = false; });
+        persist(); render();
+        toast(`${late.length} görev bugüne taşındı`, 'Geri al', () => { prev.forEach((r) => Object.assign(r.x, { due: r.due, time: r.time, notified: r.notified })); persist(); render(); });
+      } })));
   } else if (ui.filter === 'done' && list.length && !ui.search.trim()) {
     banner.replaceChildren(h('div', { class: 'trash-bar', style: 'width:100%' },
       h('span', { text: `${list.length} biten görev` }),
