@@ -1,0 +1,20 @@
+name: Windows exe derle
+# Elle çalıştır: GitHub > Actions > "Windows exe derle" > Run workflow
+on:
+  workflow_dispatch:
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npx --yes electron-builder --win nsis portable --publish never
+      - uses: actions/upload-artifact@v4
+        with:
+          name: yan-panel-windows
+          path: |
+            dist/*.exe
+          if-no-files-found: error

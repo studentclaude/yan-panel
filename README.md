@@ -31,6 +31,10 @@ Electron ile yazıldı; Windows, macOS ve Linux'ta çalışır.
 - **Silinmez veri:** silinen görev önce çöp kutusuna gider (geri alınabilir). Kayıtlar atomik yazılır, `.bak` kopyası ve **30 günlük otomatik yedek** tutulur. JSON dışa/içe aktarma vardır.
 - Açık / koyu / otomatik tema, 7 vurgu rengi, bilgisayarla birlikte başlatma.
 
+## Windows için .exe indir
+GitHub > **Actions** > *Windows exe derle* > **Run workflow**. İş bitince sayfanın altındaki
+**yan-panel-windows** dosyasını indir: içinde kurulum (`Setup`) ve kurulumsuz (portable) `.exe` var.
+
 ## Çalıştırma
 ```bash
 npm install
